@@ -1,0 +1,166 @@
+@import url("file:///home/bhavesh/.cache/wal/colors-waybar.css");
+
+/* General Waybar style */
+* {
+    border: none;
+    border-radius: 0;
+    /* font-family: JetBrains Mono, monospace; */
+    font-family: Fira Code, monospace;
+    font-size: 13px;
+    min-height: 0;
+    margin: 0px;
+}
+
+window#waybar {
+    /* margin-top: 5px; */
+    /* border-radius: 17px; */
+    /*background-color: @background;*/
+    background-color: alpha(#000000, 1.0);
+    color: #ffffff;
+ /*   border-bottom: 2px solid @color4;*/
+    padding: 8px 5px;
+}
+
+#custom-applauncher,
+#workspaces {
+    background-color: transparent;
+    margin-right: 0px;
+    margin-top:0px;
+    margin-bottom:0px;
+}
+
+#custom-applauncher,
+#workspaces button {
+    padding: 0 3px;
+    color: #ffffff;
+    background: #636363 ;
+    border: none;
+}
+
+#custom-applauncher{
+    font-size: 18px;
+    font-weight:bold;
+    border-radius:17px;
+    padding: 0 9px;
+    padding-right: 10px;
+}
+
+#workspaces button.focused {
+    color: #ffffff;
+    font-weight: bold;
+    background-color: #a1a1a1;
+    border-radius:0px;
+}
+
+#workspaces button.urgent {
+    background-color: #e58129 ;
+    color: #ffffff;
+}
+
+
+#pulseaudio, #network, #memory, #temperature, #backlight,
+#battery, #battery#bat2, #clock, #window, #tray, #custom-power {
+    padding: 0 3px;
+/*    margin: 0 1px;*/
+    background-color: #494949;
+    color: #ffffff;
+    border-radius: 0px;
+    margin: 0px;
+}
+
+#window {
+    color: #ffffff;
+    background-color: #212121;
+    margin-right: 5px;
+    padding-right: 5px;
+    padding-left: 10px;
+    /* margin-left: 2px; */
+}
+
+#temperature.critical {
+    color: @orange;
+}
+
+#clock {
+    background-color: #494949;
+    /* font-weight: bold; */
+    color: #ffffff;
+}
+
+#workspaces button:hover{
+    background-color: #3d3d3d;
+    color: #ffffff;
+}
+
+#tray {
+    background-color: #494949;
+    padding-left: 2px;
+    padding-right: 7px;
+}
+
+#pulseaudio:hover,
+#network:hover,
+#memory:hover,
+#temperature:hover,
+#backlight:hover,
+#battery:hover,
+#battery#bat2:hover,
+#clock:hover,
+#tray:hover,
+#custom-applauncher:hover,
+#custom-power:hover {
+    background-color: #212121;
+    color: #ffffff;
+    font-weight:bold;
+}
+
+#custom-power {
+    color: @color6;
+    /* font-weight: bold; */
+    padding: 5px;
+    padding-left: 10px;
+    margin-right: 3px;
+    background-color: @color0;
+}
+
+#battery.good{
+    background-color: #29993c;
+}
+
+#battery.good:hover{
+    color: #29993c;
+    background-color: #212121 ;
+    font-weight:bold;
+}
+
+#battery.warning{
+    background-color: #edba02;
+}
+
+#battery.warning:hover{
+    color: #edba02;
+    background-color: #212121 ;
+    font-weight:bold;
+}
+
+#battery.critical {
+    background-color: #d10c02;
+}
+
+#battery.critical:hover {
+    color:#d10c02 ;
+    background-color: #212121;
+    font-weight:bold;
+}
+
+#battery{
+    /* font-weight: bold; */
+}
+
+tooltip {
+    background-color: @color0;
+    color: @foreground;
+    border-radius: 6px;
+    border: 1px solid @color4;
+    padding: 5px;
+}
