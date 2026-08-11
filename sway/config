@@ -4,15 +4,21 @@
 #
 # Read `man 5 sway` for a complete reference.
 
-### Variables
-#
+#################
+### Variables ###
+#################
+
 # Logo key. Use Mod1 for Alt.
 set $mod Mod4
+
 # Home row direction keys, like vim
 set $left h
 set $down j
-set $up k
-set $right l
+set $up i
+set $right k
+
+# Other defaults
+set $apple-music firefoxpwa site launch 01KZ1GEAC3NGWAQR6D78BS3JHK
 set $firefox-private firefox --private-window
 set $term kitty
 set $browser firefox
@@ -21,10 +27,14 @@ set $menu pgrep rofi >/dev/null 2>&1 && killall rofi || rofi -show drun
 set $emoji pgrep rofi >/dev/null 2>&1 && killall rofi || rofi -show emoji -modi emoji 
 set $winswap pgrep rofi >/dev/null 2>&1 && killall rofi || rofi -show window -modi window 
 
-### Output configuration
+############################
+### Output configuration ###
+############################
 #
 # Default wallpaper (more resolutions are available in @datadir@/backgrounds/sway/)
-output * bg  ~/walls/lain/10.png fill
+output * bg  ~/walls/lain/28.png fill
+#output * bg  ~/walls/lain/13.png fill
+#output * bg  ~/walls/lain/18.png fill
 
 # exec --no-startup-id waybar
 
@@ -41,16 +51,25 @@ default_floating_border pixel 2px
 #
 # for_window [app_id=".*"] opacity 0.85
 
+#################
+### AUTOSTART ###
+#################
 
-
-#AUTOSTART
 #autostart
+
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DISPLAY
 exec nm-applet
+exec --no-startup-id autotiling
+exec swayosd-server
+exec systemctl enable --now seatd
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
+exec cliphist wipe
+exec hypridle
 
-
-
-#
+########################
+####### DISPLAY ########
+########################
 # Example configuration:
 #
 #   output HDMI-A-1 resolution 1920x1080 position 1920,0
@@ -70,7 +89,9 @@ exec nm-applet
 # your displays after another 300 seconds, and turn your screens back on when
 # resumed. It will also lock your screen before your computer goes to sleep.
 
-### Input configuration
+###########################
+### Input configuration ###
+###########################
 #
 # Example configuration:
 #
@@ -91,7 +112,10 @@ mouse_warping container
 # You can also configure each device individually.
 # Read `man 5 sway-input` for more information about this section.
 
-### Key bindings
+####################
+### Key bindings ###
+####################
+#keybinds
 #
 # Basics:
 #
@@ -100,8 +124,15 @@ mouse_warping container
     bindsym $mod+f exec $browser
     bindsym $mod+Shift+p exec $firefox-private
     bindsym $mod+Tab exec $file
+    bindsym $mod+Shift+e exec $emoji
+    bindsym $mod+w exec $winswap
+    bindsym $mod+v exec cliphist list | rofi -dmenu | cliphist decode | wl-copy
 
+    bindsym $mod+Shift+s exec hyprshot -m region -o /home/bhavesh/Pictures/Screenshots
+    bindsym --release Print exec hyprshot -m output -o /home/bhavesh/Pictures/Screenshots
+    bindsym $mod+m exec $apple-music
     bindsym $mod+q kill
+    bindsym $mod+l exec hyprlock
 
     # Start your launcher
     bindsym $mod+space exec $menu
@@ -117,7 +148,7 @@ mouse_warping container
     bindsym $mod+Shift+c reload
 
     # Exit sway (logs you out of your Wayland session)
-    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+    bindsym $mod+Shift+m exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 #
 # Moving around:
 #
@@ -169,43 +200,38 @@ mouse_warping container
     bindsym $mod+Shift+0 move container to workspace number 10
     # Note: workspaces can have any name you want, not just numbers.
     # We just use 1-10 as the default.
+# Make the current focus fullscreen
+    bindsym $mod+Shift+f fullscreen
+
+# Toggle the current focus between tiling and floating mode
+    bindsym $mod+Shift+v floating toggle
+
+# Swap focus between the tiling area and the floating area
+# bindsym $mod+space focus mode_toggle
+
+# Move focus to the parent container
+    bindsym $mod+a focus parent
 #
 # Layout stuff:
 #
     # You can "split" the current object of your focus with
     # $mod+b or $mod+v, for horizontal and vertical splits
     # respectively.
-    bindsym $mod+b splith
-    bindsym $mod+v splitv
+    #bindsym $mod+b splith
+    #bindsym $mod+v splitv
 
     # Switch the current container between different layout styles
-    bindsym $mod+s layout stacking
-    bindsym $mod+w layout tabbed
-    bindsym $mod+e layout toggle split
+    #bindsym $mod+s layout stacking
+    #bindsym $mod+w layout tabbed
+    #bindsym $mod+e layout toggle split
 
-    # Make the current focus fullscreen
-    bindsym $mod+Shift+f fullscreen
-
-    # Toggle the current focus between tiling and floating mode
-    bindsym $mod+Shift+space floating toggle
-
-    # Swap focus between the tiling area and the floating area
-    # bindsym $mod+space focus mode_toggle
-
-    # Move focus to the parent container
-    bindsym $mod+a focus parent
 #
-# Scratchpad:
-#
-    # Sway has a "scratchpad", which is a bag of holding for windows.
-    # You can send windows there and get them back later.
-
     # Move the currently focused window to the scratchpad
-    bindsym $mod+Shift+minus move scratchpad
+    bindsym $mod+Shift+x move scratchpad
 
     # Show the next scratchpad window or hide the focused scratchpad window.
     # If there are multiple scratchpad windows, this command cycles through them.
-    bindsym $mod+minus scratchpad show
+    bindsym $mod+x scratchpad show
 #
 # Resizing containers:
 #
@@ -234,10 +260,16 @@ bindsym $mod+r mode "resize"
 # Utilities:
 #
     # Special keys to adjust volume via PulseAudio
-    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
-    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
-    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
+#    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+#    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
+#    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
     bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+
+# Special keys to adjust volume via SwayOSD
+    bindsym --locked XF86AudioMute exec swayosd-client --output-volume mute-toggle
+    bindsym --locked XF86AudioLowerVolume exec swayosd-client --output-volume lower
+    bindsym --locked XF86AudioRaiseVolume exec swayosd-client --output-volume raise
+#    bindsym --locked XF86AudioMicMute exec swayosd-client --input-volume mute-toggle
 
     # Special keys to control media via playerctl
     bindsym --locked XF86AudioPlay exec playerctl play-pause
@@ -247,8 +279,28 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86AudioStop exec playerctl stop
 
     # Special keys to adjust brightness via brightnessctl
-    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
-    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+#    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+#    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+#bindsym --locked XF86MonBrightnessDown exec swayosd-client --brightness lower
+#bindsym --locked XF86MonBrightnessUp exec swayosd-client --brightness raise
+
+#-----------------
+
+# Move the currently focused window to the scratchpad
+bindsym $mod+Ctrl+Shift+minus move scratchpad
+
+# Show the next scratchpad window or hide the focused scratchpad window.
+# If there are multiple scratchpad windows, this command cycles through them.
+bindsym $mod+Ctrl+minus scratchpad show
+
+
+
+bindsym XF86MonBrightnessUp  exec swayosd-client --brightness +10
+# Brightness lower with custom value('-' sign needed)
+bindsym XF86MonBrightnessDown exec swayosd-client --brightness -10
+
+#----------------
 
     # Special key to take a screenshot with grim
     bindsym Print exec grim
@@ -260,5 +312,23 @@ bar {
         swaybar_command waybar
 
 }
-#
+
+##################
+###WINDOW RULES###
+##################
+assign [app_id = "FFPWA-01KZ1GEAC3NGWAQR6D78BS3JHK"] workspace 6
+
+assign [title = "Steam"] workspace 7
+assign [app_id = libreoffice-writer] workspace 4
+assign [title = "org.coolercontrol.CoolerControl"] workspace 9
+
+for_window [app_id = "firefox"] idle_inhibit fullscreen
+for_window [app_id = "mpv"] idle_inhibit fullscreen
+for_window [title = "Picture-in-Picture"] floating enable, resize set 800 450
+for_window [class = "Matplotlib"] floating enable
+
+
+###############
+### special ###
+###############
 include @sysconfdir@/sway/config.d/*
