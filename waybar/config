@@ -2,11 +2,14 @@
 {
     // "layer": "top", // Waybar at top layer
     // "position": "bottom", // Waybar position (top|bottom|left|right)
-    "height": 23, // Waybar height (to be removed for auto height)
-    "width": 1366, // Waybar width
+    "height": 30, // Waybar height (to be removed for auto height)
+    "width": 1920, // Waybar width
     "spacing": 0, // Gaps between modules (4px)
     //"margin-top":5,
     // Choose the order of the modules
+
+
+    //This is a short term chnage, ant see shit cuz of the fucking marker on screen by the seller. FUCKKKKKKK!!!!
     "modules-left": [
     //    "custom/applauncher", //wofi launcher from this button
 	"sway/workspaces",
@@ -24,7 +27,7 @@
 //        "cpu",
 //        "memory",
 //        "temperature",
-        "backlight",
+//        "backlight",
 //        "keyboard-state",
 //        "sway/language",
         "tray",
@@ -133,7 +136,7 @@
     "backlight": {
         // "device": "acpi_video1",
         //"format": "{percent}% {icon} /",
-        "format": "b:{icon} /",
+        "format": "b:{icon} ",
         "format-icons": ["", "", "", "", "", "", "", "", ""]
     },
     "battery": {
@@ -142,10 +145,10 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "/{capacity}%/",
-        "format-full": "/󱐋 {capacity}%/",
-        "format-charging": "/󱐋 {capacity}%/",
-        "format-plugged": "/󱐋 {capacity}% /",
+        "format": " {capacity}% ",
+        "format-full": " 󱐋 {capacity}% ",
+        "format-charging": " 󱐋 {capacity}% ",
+        "format-plugged": " 󱐋 {capacity}% ",
         "format-alt": "{time} {icon}",
         // "format-good": "", // An empty format will hide the module
         // "format-full": "",
@@ -176,12 +179,12 @@
     },
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
-        "format": "/{icon} {volume}% {format_source}/",
-        "format-bluetooth": "/{volume}% {icon} {format_source} /",
-        "format-bluetooth-muted": "/󰖁 {icon} {format_source} /",
-        "format-muted": "/ 󰖁 {format_source}",
-        "format-source": "/  ",
-        "format-source-muted": "/ 󰍭 ",
+        "format": " {icon} {volume}% {format_source}",
+        "format-bluetooth": "{volume}% {icon} {format_source}",
+        "format-bluetooth-muted": " 󰖁 {icon} {format_source}",
+        "format-muted": " 󰖁 {format_source}",
+        "format-source": " ",
+        "format-source-muted": "󰍭 ",
         "format-icons": {
             "headphone": "",
             "hands-free": "",
